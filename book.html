@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Strength, Chapter by Chapter</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: url('https://previews.123rf.com/images/xiongwu5/xiongwu52306/xiongwu5230600099/205868392-watercolor-japanese-style-cherry-blossom-sakura-landscape-background-vector-illustration.jpg') no-repeat center center/cover;
+            color: #ffffff;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.4);
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        .carousel-container {
+            width: 90%;
+            max-width: 700px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(6px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.6s ease;
+        }
+
+        .slide {
+            min-width: 100%;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .controls {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        /* Next Page Button */
+        .next-page {
+            margin-top: 25px;
+            padding: 12px 28px;
+            background: rgba(255, 255, 255, 0.25);
+            font-weight: 600;
+            border-radius: 12px;
+            color: #fff;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s ease;
+        }
+
+        .next-page:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <h1>Let Me Remind You the Strength of Viji</h1>
+
+        <div class="carousel-container">
+            <div class="slides" id="slides">
+                
+                <div class="slide">
+                    <h2>The Indomitable Will</h2>
+                    <p>
+                        There was a moment when everything in your life felt overwhelming. 
+                        You had the job, you had everything planned — but your family didn’t support you. 
+                        Still, you stood brave. You stood against all odds to pursue your dreams.
+                        A lot of people would have given up, but not you. You stayed strong even without anyone’s support. 
+                        That’s Viji. She breaks down sometimes, everybody does, but she has the will to pick herself back up. 
+                        That’s what makes you special.
+                    </p>
+                </div>
+
+                <div class="slide">
+                    <h2>Calm in the Storm</h2>
+                    <p>
+                        Viji is always the calm in a storm. You make people feel seen; 
+                        you encourage, motivate, and console the people around you. 
+                        It takes a lot of patience and gentleness to do that. 
+                        Even when you had storms inside you, you still listened. 
+                        You have always been a safe zone for others.
+                    </p>
+                </div>
+
+                <div class="slide">
+                    <h2>Your Silent Battles</h2>
+                    <p>
+                        There were days you fought feelings, fears, and thoughts you never voiced out loud. 
+                        But you fought them anyway. That courage—quiet and unseen—is something you should be proud of.
+                    </p>
+                </div>
+
+                <div class="slide">
+                    <h2>Your Compassion</h2>
+                    <p>
+                        Even when you were hurting, you still cared for people around you. 
+                        You still listened. You still tried to be good. 
+                        Kindness during pain is the strongest form of strength.
+                    </p>
+                </div>
+
+                <div class="slide">
+                    <h2>The Strength You Don’t See</h2>
+                    <p>
+                        You may not feel strong, but strength isn’t loud. 
+                        It’s in the way you keep going, the way you hope, the way you love, 
+                        the way you try again tomorrow. 
+                        That’s who you are — strong in the softest, most human way.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="controls">
+                <button onclick="prev()">◀</button>
+                <button onclick="next()">▶</button>
+            </div>
+        </div>
+
+        <!-- Next Page Button -->
+        <a href="fortune.html" class="next-page">Next →</a>
+
+    </div>
+
+    <script>
+        let index = 0;
+        const slides = document.getElementById("slides");
+        const total = slides.children.length;
+
+        function updateSlide() {
+            slides.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        function next() {
+            index = (index + 1) % total;
+            updateSlide();
+        }
+
+        function prev() {
+            index = (index - 1 + total) % total;
+            updateSlide();
+        }
+
+        let touchStartX = 0;
+
+        slides.addEventListener("touchstart", e => {
+            touchStartX = e.touches[0].clientX;
+        });
+
+        slides.addEventListener("touchend", e => {
+            let touchEndX = e.changedTouches[0].clientX;
+            if (touchStartX - touchEndX > 50) next();
+            else if (touchEndX - touchStartX > 50) prev();
+        });
+    </script>
+</body>
+</html>
